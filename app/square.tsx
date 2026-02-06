@@ -7,66 +7,73 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { FontAwesome6 } from "@expo/vector-icons"
+import { FontAwesome6 } from "@expo/vector-icons";
 
 export default function Square() {
   const router = useRouter();
-
-  // พท.สี่เหลี่ยม = กว้าง * ยาว
 
   const [width, setWidth] = useState("");
   const [lenght, setLenght] = useState("");
   const [area, setArea] = useState(0);
 
   function calSquare() {
-    const widthNum = Number(width);
-    const lenghtNum = Number(lenght);
-
-    let result = widthNum * lenghtNum;
-    setArea(result);
+    const w = Number(width) || 0;
+    const l = Number(lenght) || 0;
+    setArea(w * l);
   }
 
   return (
     <View style={styles.body}>
-      <View style={{flexDirection: "row", justifyContent: "space-between", width: "100%"}}>
+      {/* ปุ่มนำทาง */}
+      <View style={styles.topBar}>
         <TouchableOpacity
-          style={styles.button2}
+          style={styles.navButton}
           onPress={() => router.navigate("..")}
         >
-          <FontAwesome6 name="chevron-left" size={20}/>
-          <Text style={styles.textButton}>กลับหน้าแรก</Text>
+          <FontAwesome6 name="chevron-left" size={18} color="#fff" />
+          <Text style={styles.navText}>กลับหน้าแรก</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.button2}
+          style={styles.navButton}
           onPress={() => router.navigate("/page3")}
         >
-          <Text style={styles.textButton}>ไปหน้า 3</Text>
-          <FontAwesome6 name="angle-right" size={20}/>
+          <Text style={styles.navText}>หน้า 3</Text>
+          <FontAwesome6 name="angle-right" size={18} color="#fff" />
         </TouchableOpacity>
       </View>
 
       <View style={styles.container}>
-        <Text style={styles.mainTitle}>คำนวณพื้นที่สี่เหลี่ยม</Text>
+        <Text style={styles.title}>📐 คำนวณพื้นที่สี่เหลี่ยม</Text>
 
-        <Text style={styles.textResult}>
-          กว้าง {width} ซม. ยาว {lenght} ซม. พื้นที่คือ {area} ตร.ซม.
-        </Text>
+        {/* การ์ดผลลัพธ์ */}
+        <View style={styles.resultCard}>
+          <Text style={styles.resultText}>
+            พื้นที่ = {area} ตร.ซม.
+          </Text>
+          <Text style={styles.subText}>
+            {width || 0} × {lenght || 0} ซม.
+          </Text>
+        </View>
 
         <TextInput
-          value={width.toString()}
+          value={width}
           onChangeText={setWidth}
-          style={styles.textInput}
-          placeholder="ความกว้าง"
+          keyboardType="numeric"
+          style={styles.input}
+          placeholder="ความกว้าง (ซม.)"
         />
+
         <TextInput
-          value={lenght.toString()}
+          value={lenght}
           onChangeText={setLenght}
-          style={styles.textInput}
-          placeholder="ความยาว"
+          keyboardType="numeric"
+          style={styles.input}
+          placeholder="ความยาว (ซม.)"
         />
-        <TouchableOpacity style={styles.button} onPress={() => calSquare()}>
-          <Text style={styles.textButton}>คำนวณ</Text>
+
+        <TouchableOpacity style={styles.button} onPress={calSquare}>
+          <Text style={styles.buttonText}>คำนวณพื้นที่</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -74,54 +81,82 @@ export default function Square() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 20,
-    width: "100%",
-  },
-  mainTitle: {
-    fontSize: 30,
-    fontWeight: "700",
-  },
-  textInput: {
-    backgroundColor: "#cafcd7",
-    padding: 15,
-    borderWidth: 1,
-    width: "80%",
-    borderRadius: 10,
-  },
-  textResult: {
-    fontSize: 23,
-    fontWeight: "500",
-  },
-  button: {
-    padding: 15,
-    backgroundColor: "#fcd9d7",
-    borderRadius: 15,
-    margin: 10,
-  },
-  button2: {
-    flexDirection: "row",
-    padding: 15,
-    backgroundColor: "#fcd9d7",
-    borderRadius: 15,
-    margin: 10,
-    alignItems: "center",
-    gap: 10,
-    width: "40%",
-    justifyContent: "center",
-  },
-  textButton: {
-    fontSize: 20,
-    fontWeight: "700",
-  },
   body: {
     flex: 1,
+    backgroundColor: "#eef2ff", // เหมือนหน้า Speed
+    paddingTop: 40,
+  },
+  topBar: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 10,
+  },
+  navButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#6366f1",
+    padding: 12,
+    borderRadius: 12,
+    gap: 8,
+    width: "42%",
     justifyContent: "center",
-    alignItems: "flex-start",
-    gap: 20,
-    width: "100%",
+  },
+  navText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  container: {
+    flex: 1,
+    alignItems: "center",
+    gap: 18,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: "800",
+    color: "#1e1b4b",
+  },
+  resultCard: {
+    backgroundColor: "#fff",
+    width: "85%",
+    padding: 25,
+    borderRadius: 20,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    elevation: 5,
+  },
+  resultText: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#4338ca",
+  },
+  subText: {
+    marginTop: 6,
+    fontSize: 16,
+    color: "#64748b",
+  },
+  input: {
+    width: "85%",
+    backgroundColor: "#fff",
+    padding: 15,
+    borderRadius: 15,
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: "#c7d2fe",
+  },
+  button: {
+    backgroundColor: "#4f46e5",
+    padding: 16,
+    borderRadius: 18,
+    width: "60%",
+    alignItems: "center",
+    marginTop: 10,
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "700",
   },
 });

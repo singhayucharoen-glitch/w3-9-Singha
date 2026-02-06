@@ -9,61 +9,67 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FontAwesome6 } from "@expo/vector-icons";
 
-export default function KgToPound() {
+export default function SpeedCalculator() {
   const router = useRouter();
 
-  // รับค่ากิโลกรัม
-  const [kg, setKg] = useState("");
-  const [lb, setLb] = useState("");
+  const [distance, setDistance] = useState("");
+  const [time, setTime] = useState("");
+  const [speed, setSpeed] = useState("");
 
-  function calPound() {
-    const kgValue = parseFloat(kg) || 0;
+  function calSpeed() {
+    const d = parseFloat(distance) || 0;
+    const t = parseFloat(time) || 0;
 
-    // สูตร กิโลกรัม → ปอนด์
-    const result = kgValue / 0.4536;
+    if (t === 0) {
+      setSpeed("0");
+      return;
+    }
 
-    // ปัดทศนิยม 2 ตำแหน่ง
-    setLb(result.toFixed(2));
+    const result = d / t;
+    setSpeed(result.toFixed(2));
   }
 
   return (
     <View style={styles.body}>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          width: "100%",
-        }}
+      {/* ปุ่มกลับ */}
+      <TouchableOpacity
+        style={styles.backButton}
+        onPress={() => router.navigate("..")}
       >
-        <TouchableOpacity
-          style={styles.button2}
-          onPress={() => router.navigate("..")}
-        >
-          <FontAwesome6 name="chevron-left" size={20} />
-          <Text style={styles.textButton}>กลับหน้าแรก</Text>
-        </TouchableOpacity>
-      </View>
+        <FontAwesome6 name="chevron-left" size={18} color="#fff" />
+        <Text style={styles.backText}>กลับหน้าแรก</Text>
+      </TouchableOpacity>
 
       <View style={styles.container}>
-        <Text style={styles.mainTitle}>แปลงกิโลกรัมเป็นปอนด์</Text>
+        <Text style={styles.title}>🚗 คำนวณความเร็ว</Text>
 
-        {/* แสดงผลลัพธ์ */}
-        <Text style={styles.textResult}>
-          {kg || 0} กิโลกรัม {"\n"}
-          = {lb || 0} ปอนด์
-        </Text>
+        {/* การ์ดแสดงผล */}
+        <View style={styles.resultCard}>
+          <Text style={styles.resultText}>
+            ความเร็ว = {speed || 0} km/h
+          </Text>
+        </View>
 
-        {/* กรอกกิโลกรัม */}
+        {/* ระยะทาง */}
         <TextInput
-          value={kg}
-          onChangeText={setKg}
+          value={distance}
+          onChangeText={setDistance}
           keyboardType="numeric"
-          style={styles.textInput}
-          placeholder="กรอกน้ำหนัก (กิโลกรัม)"
+          style={styles.input}
+          placeholder="ระยะทาง (กิโลเมตร)"
         />
 
-        <TouchableOpacity style={styles.button} onPress={calPound}>
-          <Text style={styles.textButton}>คำนวณ</Text>
+        {/* เวลา */}
+        <TextInput
+          value={time}
+          onChangeText={setTime}
+          keyboardType="numeric"
+          style={styles.input}
+          placeholder="เวลา (ชั่วโมง)"
+        />
+
+        <TouchableOpacity style={styles.button} onPress={calSpeed}>
+          <Text style={styles.buttonText}>คำนวณความเร็ว</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -71,59 +77,72 @@ export default function KgToPound() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 20,
-    width: "100%",
-  },
-  mainTitle: {
-    fontSize: 24,
-    fontWeight: "700",
-    textAlign: "center",
-  },
-  textInput: {
-    backgroundColor: "#cafcd7",
-    padding: 15,
-    borderWidth: 1,
-    width: "80%",
-    borderRadius: 10,
-  },
-  textResult: {
-    fontSize: 23,
-    fontWeight: "500",
-    textAlign: "center",
-    lineHeight: 35,
-  },
-  button: {
-    padding: 15,
-    backgroundColor: "#fcd9d7",
-    borderRadius: 15,
-    margin: 10,
-    width: "40%",
-    alignItems: "center",
-  },
-  button2: {
-    flexDirection: "row",
-    padding: 15,
-    backgroundColor: "#fcd9d7",
-    borderRadius: 15,
-    margin: 10,
-    alignItems: "center",
-    gap: 10,
-    width: "40%",
-    justifyContent: "center",
-  },
-  textButton: {
-    fontSize: 20,
-    fontWeight: "700",
-  },
   body: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "flex-start",
-    gap: 20,
-    width: "100%",
+    backgroundColor: "#eef2ff",
+    paddingTop: 40,
+  },
+  backButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#6366f1",
+    padding: 12,
+    borderRadius: 12,
+    margin: 15,
+    width: 160,
+    gap: 8,
+  },
+  backText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  container: {
+    flex: 1,
+    alignItems: "center",
+    gap: 18,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: "800",
+    color: "#1e1b4b",
+  },
+  resultCard: {
+    backgroundColor: "#fff",
+    width: "85%",
+    padding: 25,
+    borderRadius: 20,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    elevation: 5,
+  },
+  resultText: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#4338ca",
+  },
+  input: {
+    width: "85%",
+    backgroundColor: "#fff",
+    padding: 15,
+    borderRadius: 15,
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: "#c7d2fe",
+  },
+  button: {
+    backgroundColor: "#4f46e5",
+    padding: 16,
+    borderRadius: 18,
+    width: "60%",
+    alignItems: "center",
+    marginTop: 10,
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "700",
   },
 });
